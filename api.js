@@ -3,6 +3,7 @@ const cors = require('cors');
 const axios = require('axios');
 require('dotenv').config();
 
+const PORT = process.env.PORT | 4001;
 const API_KEY = process.env.SPOONACULAR_API_KEY;
 const API_KEY_COHEREAI = process.env.COHERE_API_KEY;
 if (!API_KEY) {
