@@ -12,22 +12,9 @@ if (!API_KEY) {
 }
 
 const app = express();
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://13.228.225.19',
-  'http://18.142.128.26',
-  'http://54.254.162.138'
-];
-
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    } else {
-      return callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: 'https://curryosity-16f66.web.app',
+  methods: ['GET', 'POST'],
   credentials: true
 }));
 app.use(express.json());
