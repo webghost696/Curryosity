@@ -124,6 +124,6 @@ app.get('/ask', async (req, res) => {
     }
 });
 
-app.listen(4001, () => {
+app.listen(PORT, () => {
   console.log("Listening at port: 4001");
 });
