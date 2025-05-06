@@ -12,11 +12,20 @@ if (!API_KEY) {
 }
 
 const app = express();
+const allowedOrigins = ['https://curryosity-16f66.web.app', 'http://localhost:5173'];
+
 app.use(cors({
-  origin: 'https://curryosity-16f66.web.app',
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ['GET', 'POST'],
   credentials: true
 }));
+
 app.use(express.json());
 
 app.get('/recipes', async (req, res) => {
